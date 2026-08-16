@@ -4,11 +4,8 @@
 
 当前版本仅展示置信度大于 0.9 且通过年代规则校验的引用关系；待审核关系不在网页中连线。
 
-## 在线浏览
+## 部署
 
-发布后访问：<https://jackcarzy.github.io/chinese-poetry-citation-ring/>
+本项目是纯静态网站，入口文件为根目录的 `index.html`。连接 Cloudflare Pages 时选择 `main` 分支，无需构建命令，构建输出目录填写 `/`。
 
-## 使用方法
-
-直接打开 `index.html`，或通过上面的 GitHub Pages 地址访问。
-
+也可以直接在本地打开 `index.html` 浏览。

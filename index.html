@@ -1,4 +1,8 @@
-<section id="tang-citation-rings" aria-labelledby="tcr-title">
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>中国古诗词·引用环</title>
+<style>:root{--background:#fff;--foreground:#171717;--card:#fff;--card-foreground:#171717;--popover:#fff;--popover-foreground:#171717;--muted-foreground:#6b7280;--border:#d9dde4;--destructive:#c2410c;--viz-series-1:#2583d8;--viz-series-2:#e76f51;--viz-series-3:#2a9d8f;--viz-series-4:#9b5de5;--viz-series-5:#d4a017;--viz-series-6:#c44569}html,body{margin:0;background:#fff;color:#171717;font-family:"Noto Serif SC","Source Han Serif SC","Microsoft YaHei",sans-serif}body{padding:8px}</style>
+</head><body><section id="tang-citation-rings" aria-labelledby="tcr-title">
 <style>
 #tang-citation-rings{--tcr-paper:light-dark(var(--background),var(--foreground));--tcr-ink:light-dark(var(--foreground),var(--background));width:100%;box-sizing:border-box;padding:12px;background:var(--tcr-paper);color:var(--tcr-ink);container-type:inline-size}
 #tang-citation-rings .tcr-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -168,4 +172,4 @@ const overlay=make('rect',{x:0,y:0,width,height,class:'nearest-overlay','data-ch
 function scheduleDraw(){if(drawFrame)return;drawFrame=requestAnimationFrame(()=>{drawFrame=0;draw()})}
 const filterHost=root.querySelector('.dynasty-filters');filterHost.innerHTML=dynastyNames.map(name=>{const meta=dynastyMeta.get(name);return`<button type="button" data-dynasty="${esc(name)}" aria-pressed="true"><span class="swatch dynasty" style="--dynasty-color:${meta.color};--dynasty-shape:${meta.clip}" aria-hidden="true"></span>${esc(name)}</button>`}).join('');
 root.querySelectorAll('[data-series]').forEach(button=>button.addEventListener('click',()=>{const series=button.getAttribute('data-series');state[series]=!state[series];button.setAttribute('aria-pressed',String(state[series]));applyVisibility()}));root.querySelectorAll('[data-dynasty]').forEach(button=>button.addEventListener('click',()=>{const dynasty=button.getAttribute('data-dynasty');state.dynasties[dynasty]=!state.dynasties[dynasty];button.setAttribute('aria-pressed',String(state.dynasties[dynasty]));applyVisibility()}));searchForm.querySelector('button').addEventListener('click',runSearch);searchInput.addEventListener('keydown',event=>{if(event.key==='Enter')runSearch(event)});detail.addEventListener('click',event=>{if(event.target.closest('[data-detail-back]')){goBack();return}if(event.target.closest('[data-detail-forward]')){goForward();return}const authorButton=event.target.closest('[data-search-author]');if(authorButton){showAuthor(authorButton.getAttribute('data-search-author'));return}const button=event.target.closest('[data-search-id]');if(button){const node=byId.get(button.getAttribute('data-search-id'));if(node)selectNode(node)}});new ResizeObserver(scheduleDraw).observe(plot);draw();
-})()</script></section>
+})()</script></section></body></html>

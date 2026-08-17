@@ -554,17 +554,24 @@ LEFT JOIN person pp ON pp.person_id=pw.author_person_id
 LEFT JOIN passage cp ON cp.passage_id=e.citing_passage_id
 LEFT JOIN allusion a ON a.allusion_id=e.allusion_id
 LEFT JOIN work sw ON sw.work_id=e.cited_work_id
-WHERE e.confidence>0.9 ORDER BY e.edge_id
+WHERE e.confidence>0.9 ORDER BY e.confidence DESC, e.edge_id
 """).fetchall()
 
 edges = []
 adjusted_target_years: dict[str, int] = {}
+seen_pairs: set[tuple[str, str]] = set()
 for row in edge_rows:
     target = alias.get(row["cited_work_id"], row["cited_work_id"])
     if simplify(row["cited_title"]) == "短歌行":
         target += ":fu-xuan" if "傅玄" in simplify(row["cited_text"]) else ":cao-cao"
     if row["citing_work_id"] not in poem_by_id or target not in book_by_id:
         continue
+    # 同一对作品/典籍之间只保留一条边（按置信度取最高的一条），
+    # 避免一首诗因命中多个不同典故而在图上和作品页反复出现"引N：同一本书"。
+    pair = (row["citing_work_id"], target)
+    if pair in seen_pairs:
+        continue
+    seen_pairs.add(pair)
     poem, book = poem_by_id[row["citing_work_id"]], book_by_id[target]
     estimated_gap = book["estimatedPlotYear"] - poem["estimatedPlotYear"]
     chronology_anomaly = estimated_gap >= 25
